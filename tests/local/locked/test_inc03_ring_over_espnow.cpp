@@ -68,7 +68,7 @@ TEST_CASE("AC4 [contract] a newer minor version with extra bytes at the end is s
     CHECK(r.seq == 0x0102);
 }
 
-TEST_CASE("AC5 [contract] a different major version fails safe: not read as a ring") {
+TEST_CASE("AC5 [contract] a different major version is reported as a mismatch, not read as a ring (the Ringer rings anyway, DL-038)") {
     Ring r{99, 99};
     const uint8_t v2[] = {'F', 'D', 'B', 2, 0, 1, 0x34, 0x12};
     CHECK(decode(v2, sizeof v2, r) == Decode::WrongMajor);
