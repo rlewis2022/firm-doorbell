@@ -19,7 +19,9 @@
   2. [Local] Encode needs 8 bytes of room and writes nothing if it has less. (AC2)
   3. [Local] The golden sample decodes as a v1.0 ring with its ring number. (AC3)
   4. [Local] A newer minor version with extra bytes is still a ring. (AC4)
-  5. [Local] A different major version fails safe: not a ring. (AC5)
+  5. [Local] The decoder reports a different major version as a mismatch (`WrongMajor`), not as a
+     readable ring; what the Ringer then does is DL-038's rule: it rings anyway. (AC5; wording clarified
+     2026-11-29, behavior unchanged)
   6. [Local] Other devices' messages aren't ours (including spike S-03's). (AC6)
   7. [Local] A cut-short message is rejected. (AC7)
   8. [Local] A readable message of another type isn't a ring. (AC8)

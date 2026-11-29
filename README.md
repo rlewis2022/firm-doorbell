@@ -13,10 +13,13 @@ and AI iteration is recorded in [`docs/firm/`](docs/firm/), and every change pas
 [`.github/workflows/gate.yml`](.github/workflows/gate.yml).
 
 ## Status
-**Baseline 0: the mold is in place** — folder layout, absolute checks, pinned build, Local-tier test
-runner, protected-file manifest, and the AI instruction file ([`CLAUDE.md`](CLAUDE.md)). No product
-behavior yet. **The Mold gate passed on 2026-11-10**; Construction starts with the first increment
-(Doorbell plays its built-in sound on a button press).
+- **Baseline 3** (2026-11-16) is on `main`: the Doorbell plays its built-in sound on a button press
+  (INC-01), the Indoor Ringer rings (INC-02), and the Doorbell rings the Ringer over ESP-NOW (INC-03).
+- **In progress:** INC-04, the Doorbell on its own battery (branch `inc/04-battery-path`), for
+  release 1.0. See [`docs/firm/run-log.md`](docs/firm/run-log.md) for every baseline, lock run and
+  bench result.
+- **Later:** the sound relay and the web backend (the backlog in
+  [`docs/firm/05-decide.md`](docs/firm/05-decide.md)).
 
 ## Hardware
 ESP32-S3 SuperMini ×2 · MAX98357A I2S amplifier ×2 · 8 Ω speakers · push button · 1S 3.7 V LiPo
