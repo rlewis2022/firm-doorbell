@@ -36,6 +36,15 @@ Firmware builds with `arduino-cli compile --profile doorbell firmware/doorbell` 
 `firmware/doorbell/sketch.yaml`), or open `firmware/doorbell/doorbell.ino` in the Arduino IDE
 with the settings listed there.
 
+## The FIRM Project Guide skill
+[`skills/firm-project-guide/`](skills/firm-project-guide/) is a Claude skill that guides a person through a
+project with FIRM, step by step: the records to write and the gates to pass. The book explains why.
+To use it, download that folder as a zip and upload it to Claude as a skill.
+
 ## License
 [MIT](LICENSE) © 2026 R.A. Lewis. Third-party code keeps its own license: doctest
 (`tests/local/third_party/doctest.h`) is MIT, © Viktor Kirilov.
+
+The skill in `skills/firm-project-guide/` is **not** covered by the MIT license: it's licensed
+separately under [CC BY-ND 4.0](skills/firm-project-guide/LICENSE.txt), © 2026 Ronald A Lewis. You may
+share it unchanged, with credit; you may not share changed versions.
