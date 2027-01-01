@@ -11,6 +11,14 @@ description: Guide a person through a software project with the FIRM method (Inc
 
 FIRM (Framed · Incremental · Regression-protected · Measured) is a method for human-led software
 engineering with AI, from the book *FIRM: Human-Led Software Engineering with AI* by Ronald A Lewis.
+The four letters:
+
+- **Framed:** construction absolutes form the frame the AI builds inside.
+- **Incremental:** change arrives in the smallest pieces that can be fully verified.
+- **Regression-protected:** what already works stays working.
+- **Measured:** value understood and prioritized, and progress judged by objective, actionable
+  metrics, not by how fast the work appears to move.
+
 This skill is the **what to do**: the steps, the records and the gates, in order. The book is the
 **why**. When the person asks why a step exists, give a short answer and point them to the book's
 chapter named in the step.
@@ -86,13 +94,17 @@ Steps, each one a question to the Product Owner:
 3. **Imposed constraints:** required hardware or platforms, mandated systems, budgets of money,
    deadlines.
 4. **Critical integrations:** each external system, and the contract with it that can't break.
-5. **High-level success measures:** the direction for spend, development time and maintainability.
-6. **Roles:** who holds each of the seven.
+5. **Value measures:** the outcome the system must deliver for the people it serves, stated so it
+   can be checked in real use (for example: "every press rings indoors, even with the network
+   down"), and which capabilities are the vital few.
+6. **High-level success measures:** the direction for spend, development time and maintainability.
+7. **Roles:** who holds each of the seven.
 
 Write them into the charter (template A.1).
 
 **Purpose gate** (Product Owner, Architect; a checklist for small systems, a formal review for large):
-- [ ] Purpose, goals, constraints, critical integrations and success measures are written down.
+- [ ] Purpose, goals, constraints, critical integrations, value measures and success measures are
+  written down.
 
 Later changes to the charter are amendments: dated, with the reason, never a silent rewrite.
 
@@ -145,7 +157,8 @@ With the Architect, produce the **engineering baseline (A.2)**:
    procedure at increment transition.
 6. **Risks:** each one retired, or explicitly accepted.
 7. **Initial backlog,** ranked by the Product Owner: the vital few first.
-8. **Refined success measures** (A.12).
+8. **Refined success measures** (A.12): concrete targets for value delivered and for real progress,
+   and how each will be measured. Decide them now, before seeing any results.
 9. **A decision log entry (A.7) for every decision:** what, why, alternatives rejected, what it
    affects, who decided.
 
@@ -182,9 +195,12 @@ Construction is a series of **sprints**; each sprint delivers backlog items thro
 1. **Commit:** the top items from the ranked backlog, as many as the team expects to finish.
 2. **Deliver:** each item through one or more increments (5.2), each fully verified before the next
    starts.
-3. **Review:** what was delivered and what wasn't; what was learned from gate rejections, escalations
-   and breakdowns; run the full Real-tier regression; the Product Owner re-ranks the backlog; check
-   that the sprint length still fits.
+3. **Review:** what was delivered and what wasn't; **what value it delivered** against the charter's
+   value measures; whether the progress was real (accepted changes, cost per accepted change,
+   escaped defects) or only apparent (code written, tasks closed, green runs the checks didn't
+   earn); what was learned from gate rejections, escalations and breakdowns; run the full Real-tier
+   regression; the Product Owner re-ranks the backlog by value; check that the sprint length still
+   fits.
 
 Sprint length follows how fast the team can learn from what it delivered, not how fast the AI
 generates.
@@ -238,6 +254,7 @@ production record, spike archive.
 ### 5.3 Release gate (Product Owner)
 
 - [ ] Release goals met.
+- [ ] The charter's value measures checked, in real use where possible, and the results recorded.
 
 ### 5.4 The protected set (reminder)
 
@@ -274,8 +291,8 @@ No increment builds against the new mold until all three are done.
 ## 7. Phase 4: Project Transition (book: Chapter 3)
 
 1. **Release** the work.
-2. **Verify against Inception:** the goals and critical integrations in the charter; run the full
-   Real-tier regression.
+2. **Verify against Inception:** the goals, value measures and critical integrations in the
+   charter; run the full Real-tier regression.
 3. **Keep the mold with the system:** absolutes, As-Is System Model, decision log, regression suite,
    run log and spike archive travel with the code, so the next project inherits a system it can
    change safely.
@@ -283,26 +300,41 @@ No increment builds against the new mold until all three are done.
 **Handoff gate** (Integrator, Context Engineer, Operator):
 - [ ] Everything in step 3 is in place.
 
-## 8. Measurement, throughout (book: Chapter 10)
+## 8. Measured: value and real progress, throughout (book: Chapter 10)
+
+An AI agent makes **perceived velocity** nearly free: lines written, files changed, tasks closed and
+green runs pile up fast, and all of them can look like progress without being progress. Measured
+answers two questions instead:
+
+1. **Are we building the most valuable things?** Value is understood (the charter's value measures
+   and the vital few) and prioritized (the Product Owner ranks the backlog by it). Check value
+   delivered at every sprint review, at the Release gate and at Transition.
+2. **Is the progress real?** Judge it by objective, actionable metrics: accepted changes, cost per
+   accepted change, iterations to acceptance, regressions and escaped defects, budget consumption,
+   maintainability trends. Never by the AI's report that it's done.
 
 Keep the run log from the first spike. Between sprints, produce the **one-page measurement report
-(A.12)**. Compare against the project's own earlier results, not universal thresholds, and remember
-that a number which becomes a target stops measuring well.
+(A.12)**. Decide what to measure before seeing results, compare against the project's own earlier
+results rather than universal thresholds, and remember that a number which becomes a target stops
+measuring well.
 
 ## 9. Templates (fields only; the book explains each)
 
 **A.1 Project charter:** purpose; long-term goals; imposed constraints; critical integrations (and the
-contract each can't break); high-level success measures. *(Add: who holds each role.)*
+contract each can't break); value measures (the outcome to deliver, checkable in real use, and the
+vital few); high-level success measures. *(Add: who holds each role.)*
 
 **A.2 Engineering baseline:** *Discover:* As-Is System Model; recovered absolutes. *Decide:* technology
 decisions; architecture baseline; construction absolutes (A.3); budgets; spikes (A.13, A.7); risks,
-retired or accepted; initial ranked backlog; refined success measures (A.12).
+retired or accepted; initial ranked backlog (by value); refined success measures for value delivered
+and real progress (A.12).
 
 **A.3 Construction absolute:** rule (true or false); why (with decision log link); scope; check, or
 "human review"; owner. *For a budget:* metric, limit, pinned measurement method, tier, warning line.
 
 **A.4 Sprint plan:** dates; committed items in order; expected increments per item; known risks.
-*At review:* delivered and not; learned; backlog re-ranked; sprint length still right?
+*At review:* delivered and not; value delivered against the value measures; real versus apparent
+progress; learned; backlog re-ranked by value; sprint length still right?
 
 **A.5 Increment card:** backlog item; requirement (one sentence); acceptance criteria, each tagged
 [Local], [Simulated] or [Real]; protected behavior; risks; files and modules in scope; increment type;
@@ -334,10 +366,12 @@ contract test framework; simulator or emulator where one exists. *Once:* version
 distributed tracing and API/event catalog for many services; integrity (manifest) script; Real-tier
 procedures.
 
-**A.12 Measurement report:** cost per accepted change; iterations to acceptance; regressions and
-recovery; escaped defects; gate rejections and the absolutes that caught them; locked-check revisions
-with reasons; spike spend; maintainability ingredients, each as a trend; what didn't improve; one
-story of a change the walls caught.
+**A.12 Measurement report:** *Value:* value delivered against the charter's value measures; which of
+the vital few are in use; anything built that nobody has used. *Real progress:* cost per accepted
+change; iterations to acceptance; regressions and recovery; escaped defects; gate rejections and the
+absolutes that caught them; locked-check revisions with reasons; spike spend; budget consumption;
+maintainability ingredients, each as a trend. *Perceived versus real:* any gap between what looked
+done and what was accepted. *Then:* what didn't improve; one story of a change the walls caught.
 
 **A.13 Spike card:** question; why it matters; time box; what counts as an answer; disposal. *At the
 end:* result; evidence; decision (and new risks, absolutes, backlog items); spend.
